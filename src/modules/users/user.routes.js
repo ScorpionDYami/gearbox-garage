@@ -1,11 +1,14 @@
 import { Router } from "express";
-import { getUserInfoController, softDeleteUserController, activateUserController } from "./user.controller.js";
-import { verifyToken } from "../../middlewares/authMiddleware.js";
+import { listUsers, getUser, updateUserInfo, removeUser } from "./user.controller.js";
+import { verifyToken, authorizeRole } from "../../middlewares/authMiddleware.js";
 
 const router = Router();
 
-router.get("/me", verifyToken, getUserInfoController);
-router.put("/users/softdelete", verifyToken, softDeleteUserController);
-router.put("/users/active", verifyToken, activateUserController);
+router.use(verifyToken);
+
+router.get("/usuarios", authorizeRole('admin'), listUsers);
+router.get("/usuarios/:id", authorizeRole('admin'), getUser);
+router.put("/usuarios/:id", authorizeRole('admin'), updateUserInfo);
+router.delete("/usuarios/:id", authorizeRole('admin'), removeUser);
 
 export default router;

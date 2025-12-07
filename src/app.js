@@ -8,7 +8,12 @@ import rateLimit from "express-rate-limit";
 // Rutas
 import authRoutes from "./modules/auth/auth.routes.js";
 import userRoutes from "./modules/users/user.routes.js";
-import pokemonRoutes from "./modules/pokemons/pokemon.routes.js";
+import categoriesRoutes from "./modules/categories/categories.routes.js";
+import inventoryRoutes from "./modules/inventory/inventory.routes.js";
+import requestsRoutes from "./modules/requests/requests.routes.js";
+import movementsRoutes from "./modules/movements/movements.routes.js";
+import loansRoutes from "./modules/loans/loans.routes.js";
+import auditRoutes from "./modules/audit/audit.routes.js";
 
 dotenv.config();
 
@@ -21,25 +26,28 @@ app.use(cookie());
 app.use(cors(corsOptions));
 
 const generalLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutos
-  max: 100, // 100 requests por IP
+  windowMs: 15 * 60 * 1000,
+  max: 100,
   message: "Demasiadas peticiones, intenta de nuevo más tarde",
 });
 
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutos
-  max: 15, // Solo 5 intentos de login
+  windowMs: 15 * 60 * 1000,
+  max: 15,
   message: "Demasiados intentos de inicio de sesión, intenta en 15 minutos",
-  skipSuccessfulRequests: true, // No cuenta requests exitosos
+  skipSuccessfulRequests: true,
 });
 
-// Aplicar rate limiter general primero
 app.use(generalLimiter);
 
-// Rutas con rate limiters específicos
 app.use("/auth", authLimiter, authRoutes);
 app.use(userRoutes);
-app.use(pokemonRoutes);
+app.use(categoriesRoutes);
+app.use(inventoryRoutes);
+app.use(requestsRoutes);
+app.use(movementsRoutes);
+app.use(loansRoutes);
+app.use(auditRoutes);
 
 app.use((err, req, res, next) => {
   console.error("🔥 Server Error:", err);

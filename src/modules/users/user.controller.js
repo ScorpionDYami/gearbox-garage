@@ -1,43 +1,43 @@
-import { getUserInfo, softDeleteUser, activateUser } from "./user.model.js";
+import { getAllUsers, getUserById, updateUser, deleteUser } from "./user.model.js";
 import { errorHandlerController } from "../../helpers/errorHandlerController.js";
 
-const getUserInfoController = async (req, res) => {
-    const { id_user } = req.user;
+const listUsers = async (req, res) => {
     try {
-        const user = await getUserInfo(id_user);
-        if (!user) {
-            return errorHandlerController("Usuario no encontrado", 404, res);
-        }
-        res.status(200).json(user);
+        const users = await getAllUsers();
+        res.json(users);
     } catch (error) {
-        return errorHandlerController("Error al obtener el usuario", 500, res, error);
+        errorHandlerController("Error al obtener usuarios", 500, res, error);
     }
 };
 
-const softDeleteUserController = async (req, res) => {
-    const { id_user } = req.user;
+const getUser = async (req, res) => {
     try {
-        const success = await softDeleteUser(id_user);
-        if (!success) {
-            return errorHandlerController("No se pudo eliminar el usuario", 404, res);
-        }
-        res.status(200).json({ message: "Usuario desactivado correctamente" });
+        const user = await getUserById(req.params.id);
+        if (!user) return errorHandlerController("Usuario no encontrado", 404, res);
+        res.json(user);
     } catch (error) {
-        return errorHandlerController("Error al eliminar el usuario", 500, res, error);
+        errorHandlerController("Error al obtener usuario", 500, res, error);
     }
 };
 
-const activateUserController = async (req, res) => {
-    const { id_user } = req.user;
+const updateUserInfo = async (req, res) => {
     try {
-        const success = await activateUser(id_user);
-        if (!success) {
-            return errorHandlerController("No se pudo activar el usuario", 404, res);
-        }
-        res.status(200).json({ message: "Usuario activado correctamente" });
+        const updated = await updateUser(req.params.id, req.body);
+        if (!updated) return errorHandlerController("Usuario no encontrado", 404, res);
+        res.json({ message: "Usuario actualizado" });
     } catch (error) {
-        return errorHandlerController("Error al activar el usuario", 500, res, error);
+        errorHandlerController("Error al actualizar usuario", 500, res, error);
     }
 };
-    
-export {getUserInfoController, softDeleteUserController, activateUserController};
+
+const removeUser = async (req, res) => {
+    try {
+        const deleted = await deleteUser(req.params.id);
+        if (!deleted) return errorHandlerController("Usuario no encontrado", 404, res);
+        res.json({ message: "Usuario desactivado" });
+    } catch (error) {
+        errorHandlerController("Error al desactivar usuario", 500, res, error);
+    }
+};
+
+export { listUsers, getUser, updateUserInfo, removeUser };
