@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { listItems, getItem, createNewItem, updateItemInfo, removeItem } from "./inventory.controller.js";
 import { verifyToken, authorizeRole } from "../../middlewares/authMiddleware.js";
-import { upload } from "../../config/cloudinary.js";
+import upload from "../../middlewares/uploadMiddleware.js";
 
 const router = Router();
 
