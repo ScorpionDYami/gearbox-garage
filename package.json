@@ -1,30 +1,33 @@
 {
-  "name": "api-curso",
+  "name": "api-gearbox-garage",
   "version": "1.0.0",
-  "description": "Esta es una API de ejemplo para un curso.",
+  "description": "API para el sistema web de control de inventario para un taller mecánico",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node src/app.js",
-    "dev": "node --watch src/app.js"
+      "start": "node src/app.js",
+      "dev": "node --watch src/app.js"
   },
   "keywords": [
-    "node",
-    "api",
-    "curso",
-    "mysql"
+      "api",
+      "gearbox",
+      "garage",
+      "inventory",
+      "mechanic",
+      "taller"
   ],
-  "author": "Aaron Leon",
-  "license": "ISC",
+  "author": "Root Core",
   "type": "module",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^1.41.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "5.1.0",
     "express-rate-limit": "^8.2.1",
     "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "multer-storage-cloudinary": "^4.0.0",
     "mysql2": "^3.15.3",
     "slugify": "^1.6.6"
   }
